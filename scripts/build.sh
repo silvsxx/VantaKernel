@@ -38,6 +38,9 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/logging/klog.cpp -o "$BU
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c drivers/device.cpp -o "$BUILD_DIR/device.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/power/power.cpp -o "$BUILD_DIR/power.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/net.cpp -o "$BUILD_DIR/net.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/smp/smp.cpp -o "$BUILD_DIR/smp.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/elf/elf.cpp -o "$BUILD_DIR/elf.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/tss/tss.cpp -o "$BUILD_DIR/tss.o"
 echo "[3/4] Linking..."
 $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/start.o" "$BUILD_DIR/main.o" "$BUILD_DIR/serial.o" "$BUILD_DIR/runtime.o" \
@@ -45,9 +48,9 @@ $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/scheduler.o" "$BUILD_DIR/process.o" "$BUILD_DIR/syscall.o" \
   "$BUILD_DIR/ipc.o" "$BUILD_DIR/vfs.o" "$BUILD_DIR/klog.o" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
+  "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
   "$BUILD_DIR/limine_requests.o" "$RUST_LIB"
 echo "[4/4] Verifying..."
 $OBJCOPY --only-keep-debug "$BUILD_DIR/vantakernel.elf" "$BUILD_DIR/vantakernel.debug" 2>/dev/null || true
 echo "Build complete: $BUILD_DIR/vantakernel.elf"
 ls -la "$BUILD_DIR/vantakernel.elf"
-timeout 120 bash scripts/build.sh 2>&1 | tail -4

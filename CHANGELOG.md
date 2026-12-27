@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - SMP, ELF loader, TSS, user-mode groundwork
+
+- SMP initialization (Limine MP integration point).
+- ELF64 loader (segment loading, entry point extraction).
+- TSS with RSP0 for user-mode transitions.
+- Security/robustness groundwork.
+
 ## 0.4.0 - Buddy allocator + preemptive scheduling + context switch
 
 - Buddy allocator (power-of-two orders) for physical memory.
