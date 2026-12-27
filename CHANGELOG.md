@@ -1,0 +1,42 @@
+# Changelog
+
+## 0.4.0 - Buddy allocator + preemptive scheduling + context switch
+
+- Buddy allocator (power-of-two orders) for physical memory.
+- Context switch assembly (save/restore registers + stack).
+- Timer IRQ wired to schedule() for preemptive multitasking.
+- ELF64 structures and user-mode entry groundwork.
+
+## 0.3.0 - Logging, device manager, power, networking
+
+- Kernel logging with levels (debug/info/warn/error/panic).
+- Device manager: register/find/count devices.
+- Power management: reboot/shutdown stubs.
+- Networking structures: Ethernet/IPv4/UDP headers, net_init.
+
+## 0.2.0 - Process, scheduler, syscall, IPC, VFS
+
+- Round-robin scheduler with task structures and cooperative scheduling.
+- Process management with per-process page table roots.
+- System call dispatch table (write/exit/yield).
+- IPC message queues, minimal VFS node interface.
+- Spinlock synchronization primitive.
+
+## 0.1.0 - Virtual memory + interrupts
+
+- Real 4-level x86-64 page table management in Rust (map/unmap/create).
+- PIT timer configuration, IDT IRQ stubs (vectors 32-47), interrupts enabled.
+- Reserved regions excluded from frame allocator; allocation validation.
+
+## 0.0.5 - CPU infrastructure + memory hardening
+
+- GDT/IDT initialization, CPUID detection, exception stubs.
+- Rust memory: aligned allocation, heap usage tracking, virtual memory map/unmap stubs.
+- Allocation validation: zero-size and exhaustion handling verified via serial output.
+- Reserved regions excluded from frame allocator.
+
+## 0.0.1 - Initial
+
+- Project skeleton, build infrastructure, freestanding C++ runtime, early serial logging.
+- Rust memory subsystem: physical frame allocator, heap bump allocator, C ABI.
+- Limine 12.x protocol requests section.

@@ -1,0 +1,15 @@
+# VantaKernel build directory
+build/
+out/
+target/
+*.o
+*.a
+*.rlib
+*.elf
+*.bin
+
+# Rust
+memory/target/
+
+# Temporary
+.tmp/
