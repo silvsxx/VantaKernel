@@ -14,6 +14,11 @@ typedef unsigned short vkt_u16;
 typedef unsigned char vkt_u8;
 typedef unsigned long long vkt_size;
 
+#define likely(x)   __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
+#define prefetch_r(addr) __builtin_prefetch((addr), 0, 3)
+#define prefetch_w(addr) __builtin_prefetch((addr), 1, 3)
+
 #ifdef __cplusplus
 extern "C" {
 #endif

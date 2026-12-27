@@ -45,6 +45,7 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/tss/tss.cpp -o "$BUILD_D
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/usermode/usermode.cpp -o "$BUILD_DIR/usermode.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/percpu/percpu.cpp -o "$BUILD_DIR/percpu.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ramfs/ramfs.cpp -o "$BUILD_DIR/ramfs.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/slab/slab.cpp -o "$BUILD_DIR/slab.o"
 echo "[3/4] Linking..."
 $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/start.o" "$BUILD_DIR/main.o" "$BUILD_DIR/serial.o" "$BUILD_DIR/runtime.o" \
@@ -54,6 +55,7 @@ $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
   "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
   "$BUILD_DIR/usermode.o" "$BUILD_DIR/percpu.o" "$BUILD_DIR/ramfs.o" \
+  "$BUILD_DIR/slab.o" \
   "$BUILD_DIR/limine_requests.o" "$RUST_LIB"
 echo "[4/4] Verifying..."
 $OBJCOPY --only-keep-debug "$BUILD_DIR/vantakernel.elf" "$BUILD_DIR/vantakernel.debug" 2>/dev/null || true

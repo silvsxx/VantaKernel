@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.1.0 - Slab allocator + branch prediction + prefetch
+
+- Slab allocator for fixed-size objects (cache-friendly, O(1)).
+- likely/unlikely branch prediction macros.
+- Prefetch hints in memcpy.
+- Improved performance code throughout.
+
 ## 5.0.0 - Performance & completeness upgrade
 
 - User mode entry (ring 3 via iretq).

@@ -16,6 +16,7 @@
 #include "kernel/usermode/usermode.h"
 #include "kernel/percpu/percpu.h"
 #include "kernel/ramfs/ramfs.h"
+#include "kernel/slab/slab.h"
 #include "ffi/vanta_memory.h"
 
 extern "C" vkt_u64 _kernel_image_start;
