@@ -40,6 +40,7 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/logging/klog.cpp -o "$BU
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c drivers/device.cpp -o "$BUILD_DIR/device.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/power/power.cpp -o "$BUILD_DIR/power.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/security/security.cpp -o "$BUILD_DIR/security.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/vrmp/vrmp.cpp -o "$BUILD_DIR/vrmp.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/net.cpp -o "$BUILD_DIR/net.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/smp/smp.cpp -o "$BUILD_DIR/smp.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/elf/elf.cpp -o "$BUILD_DIR/elf.o"
@@ -57,6 +58,7 @@ $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
   "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
   "$BUILD_DIR/syscall_msr.o" "$BUILD_DIR/security.o" \
+  "$BUILD_DIR/vrmp.o" \
   "$BUILD_DIR/usermode.o" "$BUILD_DIR/percpu.o" "$BUILD_DIR/ramfs.o" \
   "$BUILD_DIR/slab.o" \
   "$BUILD_DIR/limine_requests.o" "$RUST_LIB"

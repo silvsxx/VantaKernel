@@ -16,6 +16,7 @@
 #include "kernel/usermode/usermode.h"
 #include "kernel/percpu/percpu.h"
 #include "kernel/security/security.h"
+#include "kernel/vrmp/vrmp.h"
 #include "kernel/syscall/syscall.h"
 #include "kernel/ramfs/ramfs.h"
 #include "kernel/slab/slab.h"

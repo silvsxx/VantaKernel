@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.1.0 - VRMP (Vanta Realtime Memory Protector) + new syscalls
+
+- VRMP: region tracking, permission checks, canary integrity, guard pages.
+- New syscalls: VRMP_PROTECT (10), VRMP_CHECK (11), VRMP_GUARD (12).
+- Wired into kernel_main with serial verification.
+
 ## 7.0.0 - Security + VMM + scheduler + SMP + interrupts + syscalls + ring 3 + VFS
 
 - Security: stack canary, NX (EFER.NXE), SMEP/SMAP (CR4).

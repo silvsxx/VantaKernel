@@ -11,6 +11,9 @@
 #define SYS_YIELD   7
 #define SYS_MMAP    8
 #define SYS_MUNMAP  9
+#define SYS_VRMP_PROTECT 10
+#define SYS_VRMP_CHECK   11
+#define SYS_VRMP_GUARD   12
 
 typedef vkt_u64 (*syscall_handler_t)(vkt_u64, vkt_u64, vkt_u64, vkt_u64, vkt_u64);
 
