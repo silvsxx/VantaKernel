@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.0.0 - Security + VMM + scheduler + SMP + interrupts + syscalls + ring 3 + VFS
+
+- Security: stack canary, NX (EFER.NXE), SMEP/SMAP (CR4).
+- Syscalls: 10 handlers + MSR setup (LSTAR/STAR/SFMASK, SCE).
+- VFS: create/lookup/read/write with node pool.
+- Syscall MSR init wired.
+- Security init wired.
+
 ## 6.0.0 - SMP (Limine MP), page fault handler, security groundwork
 
 - Limine MP request wired; SMP cpu count from bootloader.

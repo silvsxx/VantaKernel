@@ -15,6 +15,8 @@
 #include "kernel/tss/tss.h"
 #include "kernel/usermode/usermode.h"
 #include "kernel/percpu/percpu.h"
+#include "kernel/security/security.h"
+#include "kernel/syscall/syscall.h"
 #include "kernel/ramfs/ramfs.h"
 #include "kernel/slab/slab.h"
 #include "ffi/vanta_memory.h"

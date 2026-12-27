@@ -4,13 +4,13 @@
 
 Linux (kernel 6.x) is a mature, production-grade, monolithic kernel supporting
 dozens of architectures, thousands of drivers, and a complete POSIX userspace.
-VantaKernel 0.3.0 is a from-scratch educational/foundational kernel. This
+VantaKernel 6.0.0 is a from-scratch kernel with substantial subsystems implemented. This
 document compares the two honestly and lists what VantaKernel must improve to
 approach Linux-class quality.
 
 ## 2. Side-by-side
 
-| Subsystem | Linux | VantaKernel 0.3.0 | Gap |
+| Subsystem | Linux | VantaKernel 6.0.0 | Gap |
 |---|---|---|---|
 | Memory (physical) | Buddy allocator, NUMA, hotplug, CMA | Bitmap frame allocator over one usable region | Large |
 | Memory (virtual) | 4/5-level paging, HHDM, vmalloc, mmap, COW, huge pages, KASLR | Basic 4-level map/unmap stubs, no HHDM, no demand paging | Large |
