@@ -10,6 +10,9 @@
 #include "drivers/device.h"
 #include "kernel/power/power.h"
 #include "networking/net.h"
+#include "networking/stack/netstack.h"
+#include "drivers/keyboard/keyboard.h"
+#include "drivers/ata/ata.h"
 #include "kernel/smp/smp.h"
 #include "kernel/elf/elf.h"
 #include "kernel/tss/tss.h"
@@ -40,6 +43,9 @@ void kernel_main(void)
     device_manager_init();
     power_init();
     net_init();
+    netstack_init();
+    keyboard_init();
+    ata_init();
     smp_init();
     tss_init();
     percpu_init();

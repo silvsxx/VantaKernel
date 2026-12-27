@@ -1,5 +1,12 @@
 # Changelog
 
+## 8.0.0 - Drivers + network stack + keyboard + ATA
+
+- PS/2 keyboard driver.
+- ATA disk driver (stub I/O).
+- Network stack (ARP/IP/UDP scaffolding).
+- New modules wired into kernel_main.
+
 ## 7.2.0 - 69 essential syscalls
 
 - Expanded syscall table to 69 syscalls (0-68): process, file, memory, signal, socket, VRMP.
