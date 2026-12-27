@@ -11,7 +11,7 @@ ELF64 executable that can be loaded by a Limine-compatible bootloader.
 
 ## Status
 
-This is version 0.5.0 — initial development. The following is implemented and
+This is version 5.0.0 — initial development. The following is implemented and
 buildable in this workspace:
 
 - Project skeleton, reproducible build scripts (CMake + shell driver),
@@ -24,7 +24,7 @@ buildable in this workspace:
   abstraction (identity mapping of physical memory), and the validated C ABI
   allocation interfaces used by C++.
 
-Planned (not implemented in 0.5.0): full page-table management, higher-half
+Planned (not implemented in 5.0.0): full page-table management, higher-half
 direct mapping, CPU detection/APIC, SMP, scheduler, processes, IPC, syscalls,
 filesystems and networking.
 

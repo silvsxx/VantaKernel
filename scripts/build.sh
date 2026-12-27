@@ -16,7 +16,7 @@ done
 TARGET="x86_64-unknown-none"
 echo "[1/4] Building Rust memory subsystem..."
 cd "$ROOT/memory"
-RUSTUP_TOOLCHAIN="$RUST_TOOLCHAIN" "$CARGO" build --target "$TARGET" --release 2>&1 | tail -3
+RUSTUP_TOOLCHAIN="$RUST_TOOLCHAIN" "$CARGO" build --target "$TARGET" --release 2>&1 | tail -2
 RUST_LIB="$ROOT/memory/target/$TARGET/release/libvanta_memory.a"
 cd "$ROOT"
 echo "[2/4] Compiling..."
@@ -33,6 +33,7 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/scheduler/scheduler.cpp 
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/process/process.cpp -o "$BUILD_DIR/process.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/syscall/syscall.cpp -o "$BUILD_DIR/syscall.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ipc/ipc.cpp -o "$BUILD_DIR/ipc.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ipc/ringbuf.cpp -o "$BUILD_DIR/ringbuf.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c filesystem/vfs.cpp -o "$BUILD_DIR/vfs.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/logging/klog.cpp -o "$BUILD_DIR/klog.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c drivers/device.cpp -o "$BUILD_DIR/device.o"
@@ -41,16 +42,22 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/net.cpp -o "$BUILD_D
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/smp/smp.cpp -o "$BUILD_DIR/smp.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/elf/elf.cpp -o "$BUILD_DIR/elf.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/tss/tss.cpp -o "$BUILD_DIR/tss.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/usermode/usermode.cpp -o "$BUILD_DIR/usermode.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/percpu/percpu.cpp -o "$BUILD_DIR/percpu.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ramfs/ramfs.cpp -o "$BUILD_DIR/ramfs.o"
 echo "[3/4] Linking..."
 $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/start.o" "$BUILD_DIR/main.o" "$BUILD_DIR/serial.o" "$BUILD_DIR/runtime.o" \
   "$BUILD_DIR/gdt_idt.o" "$BUILD_DIR/idt_stubs.o" "$BUILD_DIR/context_switch.o" \
   "$BUILD_DIR/scheduler.o" "$BUILD_DIR/process.o" "$BUILD_DIR/syscall.o" \
-  "$BUILD_DIR/ipc.o" "$BUILD_DIR/vfs.o" "$BUILD_DIR/klog.o" \
+  "$BUILD_DIR/ipc.o" "$BUILD_DIR/ringbuf.o" "$BUILD_DIR/vfs.o" "$BUILD_DIR/klog.o" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
   "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
+  "$BUILD_DIR/usermode.o" "$BUILD_DIR/percpu.o" "$BUILD_DIR/ramfs.o" \
   "$BUILD_DIR/limine_requests.o" "$RUST_LIB"
 echo "[4/4] Verifying..."
 $OBJCOPY --only-keep-debug "$BUILD_DIR/vantakernel.elf" "$BUILD_DIR/vantakernel.debug" 2>/dev/null || true
 echo "Build complete: $BUILD_DIR/vantakernel.elf"
 ls -la "$BUILD_DIR/vantakernel.elf"
+EOF
+timeout 120 bash scripts/build.sh 2>&1 | tail -4

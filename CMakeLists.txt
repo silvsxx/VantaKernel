@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(vantakernel VERSION 0.5.0 LANGUAGES NONE)
+project(vantakernel VERSION 5.0.0 LANGUAGES NONE)
 
 # ---------------------------------------------------------------------------
 # Toolchain discovery.

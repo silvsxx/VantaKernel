@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.0.0 - Performance & completeness upgrade
+
+- User mode entry (ring 3 via iretq).
+- Per-CPU data structures (SMP-ready).
+- Ramfs (in-memory filesystem).
+- Lock-free SPSC ring buffer for IPC.
+- Buddy allocator (already in 0.4.0).
+- All subsystems wired into kernel_main with serial verification.
+
 ## 0.5.0 - SMP, ELF loader, TSS, user-mode groundwork
 
 - SMP initialization (Limine MP integration point).
