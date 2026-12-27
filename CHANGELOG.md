@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.2.0 - 69 essential syscalls
+
+- Expanded syscall table to 69 syscalls (0-68): process, file, memory, signal, socket, VRMP.
+- All handlers implemented.
+
 ## 7.1.0 - VRMP (Vanta Realtime Memory Protector) + new syscalls
 
 - VRMP: region tracking, permission checks, canary integrity, guard pages.

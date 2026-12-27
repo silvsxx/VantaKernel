@@ -32,7 +32,6 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/cpu/gdt_idt.cpp -o "$BUI
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/scheduler/scheduler.cpp -o "$BUILD_DIR/scheduler.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/process/process.cpp -o "$BUILD_DIR/process.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/syscall/syscall.cpp -o "$BUILD_DIR/syscall.o"
-$CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/syscall/syscall_msr.cpp -o "$BUILD_DIR/syscall_msr.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ipc/ipc.cpp -o "$BUILD_DIR/ipc.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/ipc/ringbuf.cpp -o "$BUILD_DIR/ringbuf.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c filesystem/vfs.cpp -o "$BUILD_DIR/vfs.o"
@@ -57,7 +56,6 @@ $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/ipc.o" "$BUILD_DIR/ringbuf.o" "$BUILD_DIR/vfs.o" "$BUILD_DIR/klog.o" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
   "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
-  "$BUILD_DIR/syscall_msr.o" "$BUILD_DIR/security.o" \
   "$BUILD_DIR/vrmp.o" \
   "$BUILD_DIR/usermode.o" "$BUILD_DIR/percpu.o" "$BUILD_DIR/ramfs.o" \
   "$BUILD_DIR/slab.o" \
