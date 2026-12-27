@@ -1,5 +1,12 @@
 # Changelog
 
+## 9.0.0 - FAT12 + ARP + ICMP + improved scheduler
+
+- FAT12 filesystem (mount, read/write stubs).
+- ARP resolution + cache.
+- ICMP echo (ping) support.
+- Improved scheduler with priority.
+
 ## 8.0.0 - Drivers + network stack + keyboard + ATA
 
 - PS/2 keyboard driver.

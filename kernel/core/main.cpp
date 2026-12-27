@@ -11,6 +11,9 @@
 #include "kernel/power/power.h"
 #include "networking/net.h"
 #include "networking/stack/netstack.h"
+#include "networking/arp/arp.h"
+#include "networking/icmp/icmp.h"
+#include "filesystem/fat/fat.h"
 #include "drivers/keyboard/keyboard.h"
 #include "drivers/ata/ata.h"
 #include "kernel/smp/smp.h"
@@ -44,6 +47,10 @@ void kernel_main(void)
     power_init();
     net_init();
     netstack_init();
+    arp_init();
+    icmp_init();
+    fat_init();
+    fat_mount();
     keyboard_init();
     ata_init();
     smp_init();

@@ -42,6 +42,9 @@ $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/security/security.cpp -o
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/vrmp/vrmp.cpp -o "$BUILD_DIR/vrmp.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/net.cpp -o "$BUILD_DIR/net.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/stack/netstack.cpp -o "$BUILD_DIR/netstack.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/arp/arp.cpp -o "$BUILD_DIR/arp.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c networking/icmp/icmp.cpp -o "$BUILD_DIR/icmp.o"
+$CLANGXX --target=x86_64-unknown-none $CFLAGS -c filesystem/fat/fat.cpp -o "$BUILD_DIR/fat.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c drivers/keyboard/keyboard.cpp -o "$BUILD_DIR/keyboard.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c drivers/ata/ata.cpp -o "$BUILD_DIR/ata.o"
 $CLANGXX --target=x86_64-unknown-none $CFLAGS -c kernel/smp/smp.cpp -o "$BUILD_DIR/smp.o"
@@ -59,6 +62,7 @@ $LD -T linker.ld -o "$BUILD_DIR/vantakernel.elf" \
   "$BUILD_DIR/ipc.o" "$BUILD_DIR/ringbuf.o" "$BUILD_DIR/vfs.o" "$BUILD_DIR/klog.o" \
   "$BUILD_DIR/device.o" "$BUILD_DIR/power.o" "$BUILD_DIR/net.o" \
   "$BUILD_DIR/netstack.o" "$BUILD_DIR/keyboard.o" "$BUILD_DIR/ata.o" \
+  "$BUILD_DIR/arp.o" "$BUILD_DIR/icmp.o" "$BUILD_DIR/fat.o" \
   "$BUILD_DIR/smp.o" "$BUILD_DIR/elf.o" "$BUILD_DIR/tss.o" \
   "$BUILD_DIR/vrmp.o" \
   "$BUILD_DIR/usermode.o" "$BUILD_DIR/percpu.o" "$BUILD_DIR/ramfs.o" \
