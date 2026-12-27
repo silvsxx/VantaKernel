@@ -13,6 +13,14 @@ static volatile struct limine_bootloader_info_request bootloader_info_request = 
 };
 
 __attribute__((used, section(".limine.reqs")))
+volatile struct limine_mp_request mp_request = {
+    .id = LIMINE_MP_REQUEST_ID,
+    .revision = 0,
+    .response = nullptr,
+    .flags = 0,
+};
+
+__attribute__((used, section(".limine.reqs")))
 static volatile uint64_t limine_requests_start_marker[] = LIMINE_REQUESTS_START_MARKER;
 
 __attribute__((used, section(".limine.reqs")))

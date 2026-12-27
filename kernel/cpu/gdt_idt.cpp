@@ -73,10 +73,19 @@ static IdtPointer idt_ptr;
 /* Generic exception stubs (C handlers). */
 extern "C" void exception_handler(vkt_u64 vector, vkt_u64 error_code) {
     if (vector == 32) {
-        /* Timer tick: send EOI and schedule. */
         __asm__ volatile("outb %0, $0x20" : : "a"((unsigned char)0x20));
         schedule();
         return;
+    }
+    if (vector == 14) {
+        vkt_u64 cr2;
+        __asm__ volatile("mov %%cr2, %0" : "=r"(cr2));
+        serial_write("PAGE FAULT at ");
+        serial_write_hex(cr2);
+        serial_write("err=");
+        serial_write_hex(error_code);
+        /* Demand paging: not implemented in 6.0.0; halt. */
+        for (;;) __asm__ volatile("hlt");
     }
     serial_write("EXCEPTION vector=");
     serial_write_hex(vector);

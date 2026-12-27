@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.0 - SMP (Limine MP), page fault handler, security groundwork
+
+- Limine MP request wired; SMP cpu count from bootloader.
+- Page fault handler (vector 14) with CR2 reporting.
+- Demand paging hook point.
+- Security groundwork (stack canaries TBD).
+
 ## 5.1.0 - Slab allocator + branch prediction + prefetch
 
 - Slab allocator for fixed-size objects (cache-friendly, O(1)).

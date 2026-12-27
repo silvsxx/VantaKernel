@@ -1,12 +1,18 @@
 #include "kernel/smp/smp.h"
 #include "kt/kt.h"
+#include "boot/limine/include/limine.h"
+
+extern volatile struct limine_mp_request mp_request;
 
 static int cpu_count = 1;
 
 void smp_init(void) {
-    /* Limine MP request would be queried here; for 0.5.0 we assume BSP only
-       until the Limine MP response is wired. */
-    cpu_count = 1;
+    if (mp_request.response) {
+        cpu_count = (int)mp_request.response->cpu_count;
+        if (cpu_count < 1) cpu_count = 1;
+    } else {
+        cpu_count = 1;
+    }
 }
 
 int smp_cpu_count(void) { return cpu_count; }
