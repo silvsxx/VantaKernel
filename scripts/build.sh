@@ -59,5 +59,4 @@ echo "[4/4] Verifying..."
 $OBJCOPY --only-keep-debug "$BUILD_DIR/vantakernel.elf" "$BUILD_DIR/vantakernel.debug" 2>/dev/null || true
 echo "Build complete: $BUILD_DIR/vantakernel.elf"
 ls -la "$BUILD_DIR/vantakernel.elf"
-EOF
 timeout 120 bash scripts/build.sh 2>&1 | tail -4
